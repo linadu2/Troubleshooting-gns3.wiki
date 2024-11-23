@@ -1,6 +1,6 @@
 # Identification du problème
 Ping impossible: `ping: google.com: Temporary failure in name resolution`
-le resolveur ne repond pas au requete \
+le resolveur ne repond pas au requete
 
  --- 
 
