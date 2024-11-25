@@ -1,3 +1,9 @@
+Pierre-Alexandre Hausman \
+1TL1 25-11-24 
+# Rapport troubleshooting de vm GNS3
+
+  ---  
+
 # Identification du problème
 Ping impossible: `ping: google.com: Temporary failure in name resolution`
 le resolveur ne repond pas au requete
