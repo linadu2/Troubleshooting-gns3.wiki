@@ -1,3 +1,9 @@
+Pierre-Alexandre Hausman \
+1TL1 25-11-24 
+# Rapport troubleshooting de vm GNS3
+
+  ---  
+
 # Identification du problème  
 
 ![capture console direction](https://github.com/linadu2/Troubleshooting-gns3/blob/main/capture_console_dns3.png)
