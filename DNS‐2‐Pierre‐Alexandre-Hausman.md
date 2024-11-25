@@ -1,3 +1,9 @@
+Pierre-Alexandre Hausman \
+1TL1 25-11-24 
+# Rapport troubleshooting de vm GNS3
+
+  ---  
+
 # Identification du problème
 ![capture wireshark](https://github.com/linadu2/Troubleshooting-gns3/blob/main/capture_wireshark_dns2.png)
 > la zone woodytoys.lab est n'est pas atteignable
