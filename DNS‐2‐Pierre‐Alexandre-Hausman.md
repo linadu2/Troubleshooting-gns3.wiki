@@ -38,8 +38,8 @@ options {
 
   ---  
 
-# Desription du probléme
-le resolver a un problem de definition des zone liée au domaine woodytoys.lab  
+# Description du probleme
+le resolver a un probleme de definition des zone liée au domaine woodytoys.lab  
 le SOA n'est pas configuré pour répondre au requete du resolver et la definition du `allow-query` est mauvaise  
 
   ---  
