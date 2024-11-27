@@ -1,5 +1,5 @@
 Pierre-Alexandre Hausman \
-1TL1 25-11-24 
+2TL1 25-11-24 
 # Rapport troubleshooting de vm GNS3
 
   ---  
@@ -39,7 +39,7 @@ options {
   ---  
 
 # Desription du probléme
-le resolver a un problem de definition des zone liée au domoane woodytoys.lab  
+le resolver a un problem de definition des zone liée au domaine woodytoys.lab  
 le SOA n'est pas configuré pour répondre au requete du resolver et la definition du `allow-query` est mauvaise  
 
   ---  
