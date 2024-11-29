@@ -11,8 +11,8 @@ Pierre-Alexandre Hausman \
 
   ---  
 
-# Collecte des symptôme
-commande `cat` sur le fichier `named.conf` du resolver
+# Collecte des symptômes
+commande `cat` sur le fichier `named.conf` du resolveur
 ```bash
 options {
 	directory "/var/cache/bind";
@@ -36,7 +36,7 @@ zone "." IN {
 root@resolver:/etc/bind# 
 
 ```
-> oublie de définition des zones woodytoys.lab  
+> oubli de définitions des zones woodytoys.lab  
 
 commande `cat`sur le fichier `named.conf` du SOA
 ```bash
@@ -63,13 +63,13 @@ zone "0.168.192.in-addr.arpa" IN {
 	file "/etc/bind/woodytoys-reverse.lab";
 };
 ```
-> oublie du subnet dans le allow-query pour 127.0.0.1
+> oubli du subnet dans le allow-query pour 127.0.0.1
 
 
   ---  
 
-# Desription du probléme
-oublie des définition des zones woodytoys.lab  
+# Description du problème
+oubli des définitions des zones woodytoys.lab  
 option allow-query malformer
 
  ---  
