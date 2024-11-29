@@ -52,8 +52,8 @@ zone "0.168.192.in-addr.arpa" IN {
 
  --- 
 
-# Desription du probléme
-l'erreur se trouve dans le fichier 'named.conf' du resolver, la range d'ip n'étant pas bonne il refuse les requete
+# Description du problème
+L'erreur se trouve dans le fichier 'named.conf' du resolveur, la range d'ip n'étant pas bonne il refuse les requêtes
 
  --- 
 
