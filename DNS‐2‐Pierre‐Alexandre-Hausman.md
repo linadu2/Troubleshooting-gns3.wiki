@@ -6,7 +6,7 @@ Pierre-Alexandre Hausman \
 
 # Identification du problème
 ![capture wireshark](https://github.com/linadu2/Troubleshooting-gns3/blob/main/capture_wireshark_dns2.png)
-> la zone woodytoys.lab est n'est pas atteignable
+> la zone woodytoys.lab n'est pas atteignable
 
  --- 
 
@@ -18,7 +18,7 @@ root@resolver:/etc/bind# named-checkconf
 ```
 > oublie du "forward only" pour les zones "woodytoys.lab" et "0.168.192.in-addr.arpa" 
 
-commande `cat` sur le fichier ´named.conf´ du SOA
+commande `cat` sur le fichier `named.conf` du SOA
 ```bash
 options {
         directory "/var/cache/bind";
@@ -38,15 +38,15 @@ options {
 
   ---  
 
-# Description du probleme
-le resolver a un probleme de definition des zone liée au domaine woodytoys.lab  
-le SOA n'est pas configuré pour répondre au requete du resolver et la definition du `allow-query` est mauvaise  
+# Description du problème
+Le resolveur a un problème de définition des zones liées au domaine woodytoys.lab  
+Le SOA n'est pas configuré pour répondre au requête du resolveur et la définition du `allow-query` est mauvaise.  
 
   ---  
 
 # Proposition de solution
-ajout du `forward only`pour les 2 zone woodytots.lab  
-changement des ip autoriser pour le SOA  
+ajout du `forward only`pour les 2 zones woodytots.lab  
+changement des ip autorisées pour le SOA  
 correction du `allow-query`  
 ```bash
 root@direction:/# ping mail.woodytoys.lab
