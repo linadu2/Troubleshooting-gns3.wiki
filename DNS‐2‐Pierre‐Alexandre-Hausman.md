@@ -90,7 +90,7 @@ www.woodytoys.lab.	86400	IN	A	192.168.0.4
 ;; WHEN: Wed Dec 04 12:53:37 UTC 2024
 ;; MSG SIZE  rcvd: 90
 ```
-> réponse valide le `listen-on` doit être le seul problmème du SOA
+> réponse valide, le `listen-on` doit être le seul problmème du SOA
 
 
   ---  
@@ -129,6 +129,7 @@ zone "0.168.192.in-addr.arpa" IN {
 ```
 
 > Le resolveur a un problème de définition des zones liées au domaine woodytoys.lab la directive `forward-only` as été oublié  
+
 fichier `named.conf`du SOA
 ```bash
 options {
