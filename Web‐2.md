@@ -2,7 +2,7 @@ Hausman Pierre-Alexandre 2TL1
 Devis Xavier 2TM1
 08-12-24
 # Rapport d'analyse du serveur apache2
-Suite a la maintenance d'un stagiaire pas doué la page http://www.woodytoys.lab ne reponds plus
+Suite à une maintenance d'un stagiaire peu doué, la page d'index (http://www.woodytoys.lab) n'est pas renvoyée par le serveur
 ```bash
                                                                   404 Not Found 
                                    Not Found                                    
@@ -11,10 +11,10 @@ Suite a la maintenance d'un stagiaire pas doué la page http://www.woodytoys.lab
 ```
 
 # Identification du problème
-Après verifiaction la page index.html existe toujours et est accessible en l'appeleant explicitement:
+Après vérification, la page `index.html` existe toujours et est accessible en l’appelant explicitement :
 
 ```bash
-oot@directeur:/# links http://www.woodytoys.lab/index.html
+root@directeur:/# links http://www.woodytoys.lab/index.html
 
 
 
@@ -49,7 +49,7 @@ oot@directeur:/# links http://www.woodytoys.lab/index.html
 OK                                                                             
 ```
 
-Le stagiaire n'as donc pas supprimer la page d'accueil du site, le site http://blog.woodytoys.lab/ étant accessible le problème doit résider dans la configuration du VirtualHost du serveur www
+Le stagiaire n'a donc pas supprimer la page d'accueil du site, le site http://blog.woodytoys.lab/ étant accessible, le problème doit résider dans la configuration du VirtualHost du serveur www
 
 ```bash
 root@directeur:/# links http://blog.woodytoys.lab
@@ -85,12 +85,12 @@ root@directeur:/# links http://blog.woodytoys.lab
                                                                                 
 OK
 ```
-Au vu des symptômes susmentionné le problème doit se situer dans la configuration du VirtualHost du serveur www
+Au vu des symptômes susmentionnés, le problème doit se situer dans la configuration du VirtualHost du serveur www
 
   ---  
 
 # Résolution du problème
-En effet le problème si situe bien dans la configuration du DirectoryIndex du serveur www
+En effet, le problème se situe bien dans la configuration du DirectoryIndex du serveur www
 ```bash
 <VirtualHost *:80>
 	# The ServerName directive sets the request scheme, hostname and port that
@@ -125,7 +125,7 @@ En effet le problème si situe bien dans la configuration du DirectoryIndex du s
 
 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 ```
-La page home.html n'existant pas il est normal d'avoir une erreur au chargement de la page par défaut
+La page home.html n'existant pas, il est normal d'avoir une erreur au chargement de la page par défaut
 
 # Proposition de solution
 Renommer le fichier `index.html` en `home.html` ou changer le DirtectoryIndex pour renvoyer le fichier `index.html`
@@ -161,4 +161,4 @@ root@directeur:/# links http://www.woodytoys.lab
                                                                                 
 OK  
 ```
-Le problème est résolue pour éviter des errerus similaire dans le future je propose de ne plus laisser les stagiaires toucher au serveur de prod et d'appliquer des test  unitaire après toute modification éffectuer par un stagiaires
+Le problème est résolu pour éviter des erreurs similaires dans le futur, je propose de ne plus laisser les stagiaires toucher au serveur de prod et d'appliquer des tests  unitaires après toute modification effectuée par un stagiaire
