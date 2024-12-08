@@ -49,7 +49,7 @@ root@directeur:/# links http://www.woodytoys.lab/index.html
 OK                                                                             
 ```
 
-Le stagiaire n'a donc pas supprimer la page d'accueil du site, le site http://blog.woodytoys.lab/ étant accessible, le problème doit résider dans la configuration du VirtualHost du serveur www
+Le stagiaire n'a donc pas supprimé la page d'accueil du site, le site http://blog.woodytoys.lab/ étant accessible, le problème doit résider dans la configuration du VirtualHost du serveur www
 
 ```bash
 root@directeur:/# links http://blog.woodytoys.lab
