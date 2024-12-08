@@ -16,7 +16,7 @@ le site blog.woodytoys.lab renvoie vers le site www.woodytoys.lab
 # Collecte des symptomes
 analyse d'une trace wireshark:
 ![trace wireshark](https://github.com/linadu2/Troubleshooting-gns3/blob/main/wireshark-web-1.png)
-> on ne vois aucune erreur au niveau de la trace le problème semble être uniquement dans la configuration du serveur web  
+> on ne voit aucune erreur au niveau de la trace, le problème semble être uniquement dans la configuration du serveur web  
 
 la commande `netstat -nltpu` sur le serveur www:
 ```bash
@@ -26,9 +26,9 @@ Proto Recv-Q Send-Q Local Address           Foreign Address         State       
 tcp6       0      0 :::8000                 :::*                    LISTEN      1004/apache2        
 tcp6       0      0 :::80                   :::*                    LISTEN      1004/apache2        
 ```
-> on constate que le serveur apache écoute sur 2 port le 80 et le 8000: suspect...  
+> on constate que le serveur apache écoute sur les 2 ports : 80 et 8000 : suspect...  
 
-Vérifiaction de l'état du serveur avec la commande `apache2ctl -S`:
+Vérification de l'état du serveur avec la commande `apache2ctl -S`:
 ```bash
 root@www:/etc/apache2/sites-available# apache2ctl -S
 VirtualHost configuration:
@@ -78,7 +78,7 @@ root@directeur:/# links http://www.woodytoys.lab:8000
                                                                                 
 OK                                                                             
 ```
-> le site blog est afficher, le virtualHost du server blog est donc bien configuré sur le port 8000 et non le port 80, il ne semble pas y avoir d'autre erreur avec sa configuration    
+> le site blog est affiché, le virtualHost du serveur blog est donc bien configuré sur le port 8000 et non le port 80, il ne semble pas y avoir d'autre erreur avec sa configuration    
 
   ---  
 
@@ -120,7 +120,7 @@ root@www:/etc/apache2/sites-enabled# cat blog-woodytoys-lab.conf
 
 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 ```
-> en effet le serveur blog est configuré sur le mauvais port.
+> en effet, le serveur blog est configuré sur le mauvais port.
 
   ---  
 
@@ -181,6 +181,6 @@ root@directeur:/# links http://www.woodytoys.lab
                                                                                 
 OK
 ```
-> le problème est résolue
+> le problème est résolu
 
 
