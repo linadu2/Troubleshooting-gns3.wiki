@@ -161,4 +161,4 @@ root@directeur:/# links http://www.woodytoys.lab
                                                                                 
 OK  
 ```
-Le problème est résolu pour éviter des erreurs similaires dans le futur, je propose de ne plus laisser les stagiaires toucher au serveur de prod et d'appliquer des tests  unitaires après toute modification effectuée par un stagiaire
+Le problème est résolu et pour éviter des erreurs similaires dans le futur, je propose de ne plus laisser les stagiaires toucher au serveur de prod et d'appliquer des tests unitaires après toute modification effectuée par un stagiaire
