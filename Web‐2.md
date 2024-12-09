@@ -11,7 +11,7 @@ Suite à une maintenance d'un stagiaire peu doué, la page d'index (http://www.w
 ```
 
 # Identification du problème
-Après vérification, la page `index.html` existe toujours et est accessible en l’appelant explicitement :
+Après vérification, la page `index.html` existe et est accessible en l’appelant explicitement :
 
 ```bash
 root@directeur:/# links http://www.woodytoys.lab/index.html
