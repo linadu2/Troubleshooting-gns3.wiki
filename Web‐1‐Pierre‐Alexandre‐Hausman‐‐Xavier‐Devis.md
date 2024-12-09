@@ -16,7 +16,8 @@ mais le site `blog.woodytoys.lab` renvoie vers le site `www.woodytoys.lab`.
 # Collecte des symptomes
 analyse d'une trace wireshark:
 ![trace wireshark](https://github.com/linadu2/Troubleshooting-gns3/blob/main/wireshark-web-1.png)
-> on ne voit aucune erreur au niveau de la trace, le problème semble être uniquement dans la configuration du serveur web  
+> on ne voit aucune erreur au niveau de la trace, le dns renvoie bien vers le bon serveur contenant `blog.woodytoys.lab`
+ le problème semble être uniquement dans la configuration du serveur web  
 
 la commande `netstat -nltpu` sur le serveur www:
 ```bash
