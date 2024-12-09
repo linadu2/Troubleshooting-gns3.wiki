@@ -16,8 +16,8 @@ mais le site `blog.woodytoys.lab` renvoie vers le site `www.woodytoys.lab`.
 # Collecte des symptomes
 analyse d'une trace wireshark:
 ![trace wireshark](https://github.com/linadu2/Troubleshooting-gns3/blob/main/wireshark-web-1.png)
-> on ne voit aucune erreur au niveau de la trace, le dns renvoie bien vers le bon serveur contenant `blog.woodytoys.lab`
- le problème semble être uniquement dans la configuration du serveur web  
+> on ne voit aucune erreur au niveau de la trace, le dns renvoie bien vers le bon serveur contenant `blog.woodytoys.lab`.
+ Le problème semble être uniquement dans la configuration du serveur web  
 
 la commande `netstat -nltpu` sur le serveur www:
 ```bash
@@ -27,7 +27,7 @@ Proto Recv-Q Send-Q Local Address           Foreign Address         State       
 tcp6       0      0 :::8000                 :::*                    LISTEN      1004/apache2        
 tcp6       0      0 :::80                   :::*                    LISTEN      1004/apache2        
 ```
-> on constate que le serveur apache écoute sur les 2 ports : 80 et 8000 : suspect...  
+> on constate que le serveur apache écoute sur les 2 ports : 80 et 8000. C'est étrange.  
 
 Vérification de l'état du serveur avec la commande `apache2ctl -S`:
 ```bash
@@ -48,7 +48,7 @@ User: name="www-data" id=33
 Group: name="www-data" id=33
 root@www:/etc/apache2/sites-available# 
 ```
-> on constate bien que le serveur blog écoute sur le port 8000 et non le port 80  
+> on constate bien que le serveur blog écoute sur le port 8000 et non le port 80.  
 
 tester la connexion sur le port 8000:
 ```bash
@@ -122,6 +122,7 @@ root@www:/etc/apache2/sites-enabled# cat blog-woodytoys-lab.conf
 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 ```
 > en effet, le serveur blog est configuré sur le mauvais port.
+  Il devrait etre sur le port 80.
 
   ---  
 
@@ -182,6 +183,6 @@ root@directeur:/# links http://www.woodytoys.lab
                                                                                 
 OK
 ```
-> le problème est résolu
+> le problème est résolu, les 2 page sont accessible sans problème désormais.
 
 
