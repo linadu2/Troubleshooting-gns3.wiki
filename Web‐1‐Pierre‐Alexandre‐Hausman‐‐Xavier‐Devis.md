@@ -8,8 +8,8 @@ Devis Xavier 2TM1
   ---  
 
 # Identification du problème
-le site www.woodytoys.lab est accessible  
-le site blog.woodytoys.lab renvoie vers le site www.woodytoys.lab  
+le site `www.woodytoys.lab` est accessible  
+mais le site `blog.woodytoys.lab` renvoie vers le site `www.woodytoys.lab`.
 
   ---  
 
