@@ -114,6 +114,51 @@ Ainsi, cette trace illustre parfaitement un échange HTTP/1.1 typique, depuis la
 Cette trace provient du wiki wireshark, c'est l'exemple pour illustrer le protocole http2 (https://wiki.wireshark.org/http2)
 ![trace http2](https://github.com/linadu2/Troubleshooting-gns3/blob/main/Capture%20http2.png)
 
-### **1. Demande d'un ressources au serveur**  
+### **1. Demande d'une ressource au serveur**  
 
-le client demande une ressources au serveur en utilisant le protocole http1.1
+Le client demande une ressource au serveur en utilisant le protocole HTTP1.1
+
+### **2. Le serveur upgrade la connexion vers HTTP2**
+
+Le serveur envoie le code `101 Switching Protocols` pour changer vers la norme HTTP2
+
+### **3. Le client négocie les `SETTINGS` avec le serveur**
+
+- **Étape 1 (Magic)** :
+  - Ligne 3 :
+    le client répond avec le packet magic pour valider la mise à niveau
+- **Étape 2 (SETTINGS[0])** :
+  - Ligne 4 et 5 :
+    le client envoie les parametres de connexion au serveur telle que la taille de la fenêtre et des frames
+
+### **4. Le serveur répond avec la ressource demandée**
+
+Le serveur répond avec le fichier `robots.txt` en `(text/plain)` signifiant que la ressource a été trouvé sur le serveur
+
+### **5. Le client demande un ajustement de la taille de la fenêtre de transmission**
+
+Le client demande une augmentation de la taille de la fenêtre
+
+### **6. Le client demande une nouvelle ressource**
+
+Le client demande une nouvelle ressource au serveur `humans.txt`
+
+### **7. Le serveur confirme la demande**
+
+Le serveur confirme la demande du client avec un ACK `SETTINGS (4)`
+
+### **8. Le serveur répond a la demande**
+
+Le serveur répond que la ressource demandée n'est pas trouvable sur le serveur. 
+
+## Caractéristique de HTTP2 :
+
+- Multiplexage des requêtes
+- Compression des en-têtes
+- Utilisation du binaire a la place de l'ASCII
+
+## Avantage de HTTP2 :
+1. Multiplexage : HTTP2 gère plusieurs requêtes en même temps via une seule connexion tcp
+2. Compression des en-têtes : Utilisation de HPACK por réduire la taille des en-têtes
+3. Latence : La latence est réduite grâce à une meilleure gestion des requêtes simultanées
+4. Performances : Le format binaire est plus compact et plus rapide à analyser pour les machines, ce qui améliore les performances.
