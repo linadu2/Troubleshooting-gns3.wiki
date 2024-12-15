@@ -38,7 +38,6 @@ Après l’établissement de la connexion TCP, le client envoie une requête HTT
        - Méthode HTTP : **GET**  
        - Ressource demandée : `/local/asset_server/css/style.css`  
        - Version HTTP : `HTTP/1.1`  
-       - En-têtes : Les en-têtes sont implicites mais incluent typiquement `Host`, `User-Agent`, `Accept`, etc.  
      - Longueur totale des données TCP : **424 octets**  
 
 ---
