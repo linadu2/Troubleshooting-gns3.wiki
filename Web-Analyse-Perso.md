@@ -106,4 +106,14 @@ Après avoir transféré les données, les parties peuvent fermer la connexion T
 5. **Type de contenu** : CSS (`text/css`), image (`img`).  
 6. **Taille des paquets** : Les longueurs des segments TCP sont visibles pour chaque échange.  
 
-Ainsi, cette trace illustre parfaitement un échange HTTP/1.1 typique, depuis la connexion TCP jusqu’à la récupération des ressources demandées.
+Ainsi, cette trace illustre parfaitement un échange HTTP/1.1 typique, depuis la connexion TCP jusqu’à la récupération des ressources demandées.  
+
+  ---  
+
+# Analyse d'une trace HTTP2
+Cette trace provient du wiki wireshark, c'est l'exemple pour illustrer le protocole http2 (https://wiki.wireshark.org/http2)
+![trace http2](https://github.com/linadu2/Troubleshooting-gns3/blob/main/Capture%20http2.png)
+
+### **1. Demande d'un ressources au serveur**  
+
+le client demande une ressources au serveur en utilisant le protocole http1.1
