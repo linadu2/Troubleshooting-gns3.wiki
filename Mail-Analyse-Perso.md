@@ -37,8 +37,11 @@ La capture montre les étapes de la communication SMTP entre **192.168.10.11** (
    - **DATA** : Transmission du contenu de l'e-mail (ligne 15-17).  
    - Le serveur répond avec **"250 2.0.0 OK"** après réception (ligne 23).
 
-4. **Fermeture de la connexion**  
+4. **Fermeture de la connexion SMTP**  
    - Le client envoie **QUIT** pour terminer la session SMTP (ligne 26-29).
+
+5. **Fermeture de la connexion TCP**
+   - Le serveur ferme la connexion tcp avec le flag **FIN** (ligne 30-33)
 
 ---
 
@@ -64,7 +67,10 @@ La capture montre la consultation d'e-mails via IMAP entre **131.151.37.122** (c
 
 4. **Maintien et fermeture de la session**  
    - Le client envoie des **NOOP** pour maintenir la connexion active.  
-   - La session se termine avec des commandes finales et **ACK**.
+   - La session se termine avec la commande **CLOSE**.
+
+5. **Fermeture de la connexion TCP**
+   - Le serveur ferme la connexion tcp avec le flag **FIN**.
 
 ---
 
@@ -73,5 +79,3 @@ La capture montre la consultation d'e-mails via IMAP entre **131.151.37.122** (c
 - Le **schéma** illustre clairement les services nécessaires (**DNS**, **SMTP**, **IMAP**) pour le fonctionnement du mail.  
 - Les **traces Wireshark** détaillent l'envoi via **SMTP** et la consultation via **IMAP** avec des échanges protocolaires bien expliqués.  
 - Les étapes principales (établissement de connexion, transfert de données, fermeture de session) sont visibles dans les captures.
-
-Ce travail démontre une bonne compréhension des **protocoles réseau** nécessaires pour la communication e-mail.
