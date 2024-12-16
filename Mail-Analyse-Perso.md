@@ -71,11 +71,3 @@ La capture montre la consultation d'e-mails via IMAP entre **131.151.37.122** (c
 
 5. **Fermeture de la connexion TCP**
    - Le serveur ferme la connexion tcp avec le flag **FIN**.
-
----
-
-## **4. Conclusion**
-
-- Le **schéma** illustre clairement les services nécessaires (**DNS**, **SMTP**, **IMAP**) pour le fonctionnement du mail.  
-- Les **traces Wireshark** détaillent l'envoi via **SMTP** et la consultation via **IMAP** avec des échanges protocolaires bien expliqués.  
-- Les étapes principales (établissement de connexion, transfert de données, fermeture de session) sont visibles dans les captures.
