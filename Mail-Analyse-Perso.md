@@ -1,6 +1,6 @@
-L'étudiant présente de manière complète le fonctionnement de l'envoi et de la consultation d'un e-mail en combinant un **schéma explicatif** et des **traces réseaux détaillées** issues de captures Wireshark.
+# Analyse d'un envoie et reception de mail
 
----
+  ---  
 
 ## **1. Schéma explicatif de l'échange de mail**
 
@@ -46,6 +46,9 @@ La capture montre les étapes de la communication SMTP entre **192.168.10.11** (
 
 ![Trace IMAP](https://github.com/linadu2/Troubleshooting-gns3/blob/main/wiresahrk%20imap.png)
 > Crédits : https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/imap.cap  
+
+
+Cette image ne représente qu'une partie de la communication, celle-ci étant trop grande pour rentre sur mon écran
 
 ### **Extraits clés des échanges IMAP :**
 La capture montre la consultation d'e-mails via IMAP entre **131.151.37.122** (client) et **131.151.37.21** (serveur IMAP) :
