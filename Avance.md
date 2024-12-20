@@ -159,7 +159,7 @@ Active Internet connections (only servers)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
 tcp        0      0 127.0.0.1:80            0.0.0.0:*               LISTEN      968/apache2
 ```
-Nous avons un autre problème, le serveru n'écoute que sur 127.0.0.1, allons donc vérifier le fichier `ports.conf`
+Nous avons un autre problème, le serveur n'écoute que sur 127.0.0.1, allons donc vérifier le fichier `ports.conf`
 ```bash
 root@www:/etc/apache2# cat ports.conf 
 # If you just change the port or add more ports here, you will likely also
@@ -178,31 +178,12 @@ Listen 127.0.0.1:80
 
 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 ```
-Le stagiaire a visiblement également mis les mains ici, corrigons vite fait ce détail
-```
-root@www:/etc/apache2# cat ports.conf 
-# If you just change the port or add more ports here, you will likely also
-# have to change the VirtualHost statement in
-# /etc/apache2/sites-enabled/000-default.conf
-
-Listen 127.0.0.1:80
-
-<IfModule ssl_module>
-	Listen 443
-</IfModule>
-
-<IfModule mod_gnutls.c>
-	Listen 443
-</IfModule>
-
-# vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-```
+Le stagiaire a visiblement également mis les mains ici, corrigons vite fait ce détail  
 Maintenant le site est accessible, checkons que l'url raccourci marche également.  
 L'url raccourci ne marche pas, apres vérification ping vers `www` ne marche pas non plus, utilisons wireshark pour regarder ce qui se passe
 ![ws1](https://github.com/linadu2/Troubleshooting-gns3/blob/main/ws1%20avance.png)
 Au vu de cette trace le resolveur semble avoir un problème de configuration du serveur `dhcp` plus précisement l"option domain-name qui permet la resolution des short url  
 ```
-cat: dhcpd.C: No such file or directory
 root@dhcp:/etc/dhcp# cat dhcpd.conf 
 ddns-updates on;
 ddns-update-style standard;
